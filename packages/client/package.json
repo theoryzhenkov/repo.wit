@@ -20,7 +20,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/theoryzhenkov/wit.git",
+    "url": "git+https://github.com/theoryzhenkov/repo.wit.git",
     "directory": "packages/client"
   },
   "files": [
