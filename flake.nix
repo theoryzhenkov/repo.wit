@@ -1,27 +1,15 @@
 {
   description = "wit";
 
-  inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-  };
+  inputs.theor-project.url = "github:theoryzhenkov/repo.nix_project";
 
   outputs =
-    { self, nixpkgs }:
-    let
-      inherit (nixpkgs) lib;
-      systems = [ "aarch64-darwin" "x86_64-darwin" "x86_64-linux" "aarch64-linux" ];
-      forEachSystem = f: lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
-    in
-    {
-      devShells = forEachSystem (pkgs: {
-        default = pkgs.mkShell {
-          packages = with pkgs; [
-            bun
-            git
-            jujutsu
-            postgresql_16
-          ];
-        };
-      });
+    { self, theor-project }:
+    theor-project.lib.mkProject {
+      inherit self;
+      families = [
+        "ts"
+      ];
+      shell = { pkgs, ... }: { packages = [ pkgs.postgresql_16 ]; };
     };
 }
