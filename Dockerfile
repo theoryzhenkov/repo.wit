@@ -5,13 +5,14 @@
 # Install runs inside each stage rather than copying node_modules across:
 # bun materializes per-workspace node_modules (.bin shims included), so a
 # root-only copy loses the workspace binaries (vite, tsc).
-FROM oven/bun:1 AS build
+ARG BUN_VERSION
+FROM oven/bun:${BUN_VERSION} AS build
 WORKDIR /repo
 COPY . .
 RUN bun install --frozen-lockfile
 RUN cd app && bun run build
 
-FROM oven/bun:1-slim
+FROM oven/bun:${BUN_VERSION}-slim
 WORKDIR /repo
 ENV NODE_ENV=production PORT=3000 ASSET_DIR=/data/assets
 COPY --from=build /repo/package.json /repo/bun.lock ./
